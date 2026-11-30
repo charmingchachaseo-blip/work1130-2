@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>초등학교 선생님을 위한 2022 개정 교육과정 총론 핵심 연수</title>
+  <style>
+    :root {
+      --bg-app: #0f172a;
+      --bg-slide: #ffffff;
+      --bg-soft: #f8fafc;
+      --navy: #1e3a8a;
+      --blue: #2563eb;
+      --blue-light: #eff6ff;
+      --blue-border: #bfdbfe;
+      --teal: #0f766e;
+      --teal-light: #f0fdfa;
+      --green: #15803d;
+      --green-light: #f0fdf4;
+      --amber: #b45309;
+      --amber-light: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #dc2626;
+      --text-main: #1e293b;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-app);
+      font-family: 'Noto Sans KR', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      overflow: hidden;
+      word-break: keep-all;
+    }
+
+    /* App Shell */
+    .deck-viewport {
+      width: 100vw;
+      height: calc(100vh - 54px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 24px;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      width: min(1240px, 100%);
+      aspect-ratio: 16 / 9;
+      max-height: 100%;
+      background: var(--bg-slide);
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      padding: 36px 46px 30px 46px;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0.4; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide Header & Footer */
+    .slide-top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 60%, #0ea5e9 100%);
+    }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .slide-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.4px;
+      margin-bottom: 3px;
+    }
+
+    .slide-title {
+      font-size: 25px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0;
+      line-height: 1.25;
+      letter-spacing: -0.4px;
+    }
+
+    .slide-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Cover Slide */
+    .slide.cover-slide {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 46px 56px;
+    }
+
+    .cover-slide .slide-top-bar {
+      background: linear-gradient(90deg, #38bdf8 0%, #fbbf24 100%);
+    }
+
+    .cover-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #e0f2fe;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .cover-main-title {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0 0 14px 0;
+      letter-spacing: -0.8px;
+    }
+
+    .cover-main-title span {
+      color: #fde047;
+    }
+
+    .cover-desc {
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: #dbeafe;
+      margin: 0 0 26px 0;
+      max-width: 900px;
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: auto;
+    }
+
+    .cover-meta-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .cover-meta-card strong {
+      display: block;
+      color: #fde047;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+
+    /* Typography & Components */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .grid-5-wrap {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .card-blue {
+      background: var(--blue-light);
+      border: 1px solid var(--blue-border);
+      border-left: 5px solid var(--blue);
+      border-radius: 10px;
+      padding: 13px 16px;
+    }
+
+    .card-amber {
+      background: var(--amber-light);
+      border: 1px solid var(--amber-border);
+      border-left: 5px solid #d97706;
+      border-radius: 10px;
+      padding: 13px 16px;
+    }
+
+    .card-green {
+      background: var(--green-light);
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid #16a34a;
+      border-radius: 10px;
+      padding: 13px 16px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .num-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .card p, .card li {
+      font-size: 13.5px;
+      line-height: 1.52;
+      margin: 0;
+    }
+
+    ul.clean-list {
+      margin: 4px 0 0 0;
+      padding-left: 18px;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 5px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+
+    .badge-new { background: #dc2626; color: #fff; }
+    .badge-edit { background: #2563eb; color: #fff; }
+    .badge-keep { background: #475569; color: #fff; }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.8px;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      line-height: 1.42;
+      vertical-align: middle;
+    }
+
+    thead th {
+      background: #1e3a8a;
+      color: #ffffff;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .td-c { text-align: center; }
+    .td-b { font-weight: 700; }
+    .hl-amber {
+      background: #fef3c7 !important;
+      color: #92400e;
+      font-weight: 700;
+    }
+
+    .stack-cell {
+      padding: 0 !important;
+      vertical-align: top !important;
+    }
+
+    .stack-row {
+      padding: 5px 7px;
+      border-bottom: 1px dashed #cbd5e1;
+      text-align: center;
+      font-size: 12.2px;
+    }
+
+    .stack-row:last-child {
+      border-bottom: none;
+    }
+
+    .big-stat {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1.15;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Bottom Control Bar */
+    .controls {
+      height: 54px;
+      background: #020617;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 6px 13px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #334155;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      border-color: #3b82f6;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+
+    .progress-wrap {
+      width: 180px;
+      height: 6px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #38bdf8;
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    /* Overview Grid Mode */
+    .overview-overlay {
+      display: none;
+      position: fixed;
+      inset: 0 0 54px 0;
+      background: rgba(15, 23, 42, 0.96);
+      z-index: 50;
+      padding: 26px 36px;
+      overflow-y: auto;
+    }
+
+    .overview-overlay.open {
+      display: block;
+    }
+
+    .overview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .ov-card {
+      background: #1e293b;
+      border: 2px solid #334155;
+      border-radius: 10px;
+      padding: 14px;
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .ov-card:hover {
+      border-color: #38bdf8;
+      transform: translateY(-2px);
+    }
+
+    .ov-card.current {
+      border-color: #fde047;
+      background: #172554;
+    }
+
+    .ov-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+
+    .ov-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    /* Print / PDF Export Mode */
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: auto;
+        height: auto;
+        overflow: visible;
+        background: #ffffff;
+      }
+      .controls, .overview-overlay {
+        display: none !important;
+      }
+      .deck-viewport {
+        display: block;
+        width: 100%;
+        height: auto;
+        padding: 0;
+      }
+      .slide {
+        display: flex !important;
+        width: 297mm;
+        height: 209.5mm;
+        max-height: none;
+        aspect-ratio: auto;
+        border-radius: 0;
+        box-shadow: none;
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="deck-viewport" id="deck">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide cover-slide active" data-title="표지: 초등학교 선생님을 위한 2022 개정 교육과정 총론">
+      <div class="slide-top-bar"></div>
+      <div>
+        <div class="cover-pill">2022 개정 교육과정 교원 연수용 핵심 정리</div>
+        <h1 class="cover-main-title">
+          <span>초등학교 선생님</span>을 위한<br/>
+          2022 개정 교육과정 총론 핵심 안내
+        </h1>
+        <p class="cover-desc">
+          교육부 고시 제2022-33호 「초·중등학교 교육과정 총론」 및 총론 시안 개발 연구보고서에서<br/>
+          초등학교 교육과정 편성·운영, 교실 수업, 평가 및 현장 지원에 꼭 필요한 내용만 간추렸습니다.
+        </p>
+      </div>
+
+      <div class="cover-meta-grid">
+        <div class="cover-meta-card">
+          <strong>적용 일정 (초등학교)</strong>
+          2024년 초1·2학년 → 2025년 초3·4학년 → 2026년 초5·6학년 연차적 적용
+        </div>
+        <div class="cover-meta-card">
+          <strong>핵심 키워드</strong>
+          학교자율시간 · 20% 교과↔창체 증감 · 기초소양 · 깊이 있는 학습 · 과정 중심 평가
+        </div>
+        <div class="cover-meta-card">
+          <strong>근거 자료</strong>
+          「2022 개정 교육과정 총론 시안 개발 연구」(황규호 외, 2022.12.) &amp; 최종 고시본 부록
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: 5대 핵심 변화 -->
+    <section class="slide" data-title="한눈에 보는 초등 5대 핵심 변화">
+      <div class="slide-top-bar"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">01 · 핵심 요약</div>
+          <h2 class="slide-title">초등학교 현장에서 가장 먼저 확인할 5대 변화</h2>
+        </div>
+        <span class="slide-tag">2015 대비 핵심 개정</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-5-wrap">
+          <div class="card-blue" style="grid-column: span 2;">
+            <div class="card-title"><span class="num-circle">1</span> 1~2학년 시수 대폭 조정 (+98h)</div>
+            <ul class="clean-list">
+              <li>창체 <strong>‘안전한 생활’(64h) 폐지</strong> → 통합교과(바 16·슬 32·즐 16h)로 이동</li>
+              <li><strong>입학 초기 적응(68→34h)</strong> 축소 → 국어(+34h, <strong>한글 해득</strong>) 강화</li>
+              <li>총 시수 1,744h 유지 (교과 1,506h / 창체 238h)</li>
+            </ul>
+          </div>
+
+          <div class="card-blue" style="grid-column: span 2;">
+            <div class="card-title"><span class="num-circle">2</span> 학교자율시간 도입 (3~6학년)</div>
+            <ul class="clean-list">
+              <li>연간 34주 기준 <strong>학기별 1주</strong> 수업 시간 확보</li>
+              <li>3~4학년군 <strong>최대 연 58h</strong> / 5~6학년군 <strong>최대 연 64h</strong></li>
+              <li>초등 특성을 반영해 ‘과목’뿐 아니라 <strong>‘활동’도 개설 가능</strong></li>
+            </ul>
+          </div>
+
+          <div class="card-blue" style="grid-column: span 2;">
+            <div class="card-title"><span class="num-circle">3</span> 교과 ↔ 창체 20% 시수 이동</div>
+            <ul class="clean-list">
+              <li>교과 간 증감에서 <strong>창체와의 영역 간 이동</strong>까지 확대</li>
+              <li>1~2학년 <strong>약 47h</strong> / 3~6학년 <strong>약 40h</strong> 범위 이동 가능</li>
+              <li>단, <strong>체육·예술(음악/미술) 기준 시수는 감축 불가</strong></li>
+            </ul>
+          </div>
+
+          <div class="card-green" style="grid-column: span 3;">
+            <div class="card-title"><span class="num-circle" style="background:#16a34a;">4</span> 진로연계교육 · 정보교육 · 저학년 신체활동 강화</div>
+            <ul class="clean-list">
+              <li><strong>진로연계교육:</strong> 1학년 입학 초기 적응 &amp; 고학년 중학교·상급학년 진급 준비</li>
+              <li><strong>정보교육:</strong> 실과 정보영역(17h) + 학교자율시간 등 활용 <strong>34시간 이상</strong></li>
+              <li><strong>저학년 신체활동:</strong> 1~2학년 실내·외 놀이 및 신체활동 기회 충분 제공 신설</li>
+            </ul>
+          </div>
+
+          <div class="card-amber" style="grid-column: span 3;">
+            <div class="card-title"><span class="num-circle" style="background:#d97706;">5</span> ‘편성·운영’ → ‘설계와 운영’ (교사 설계 주체성)</div>
+            <ul class="clean-list">
+              <li>기존 Ⅲ장이던 학교 교육과정 파트를 <strong>Ⅱ장으로 전진 배치</strong></li>
+              <li>단순 시수 배정을 넘어 <strong>학습 경험의 종합 설계자</strong>로서 교사 역할 강조</li>
+              <li><strong>언어·수리·디지털 기초소양</strong>, 깊이 있는 학습, 과정 중심 평가·환류 명료화</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>초등학교 선생님을 위한 2022 개정 교육과정 총론</span>
+        <span>2 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: 적용 일정 및 개정 배경 -->
+    <section class="slide" data-title="적용 일정 및 개정 비전·배경">
+      <div class="slide-top-bar"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">02 · 개관 및 일정</div>
+          <h2 class="slide-title">초등학교 연차별 적용 일정과 개정의 비전</h2>
+        </div>
+        <span class="slide-tag">부칙 &amp; 총론 Ⅰ장</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="align-items: start;">
+          <div>
+            <h3 style="margin:0 0 8px 0; font-size:15.5px; color:var(--navy);">학년별 시행 일정 (교육부 고시 제2022-33호 부칙)</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:28%;">적용 일자</th>
+                  <th style="width:32%;">초등학교 대상</th>
+                  <th style="width:40%;">핵심 적용 내용</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="td-c td-b">2024. 3. 1.</td>
+                  <td class="td-c hl-amber">초 1, 2학년</td>
+                  <td>국어 482h(한글 해득), 통합교과 안전교육(64h)</td>
+                </tr>
+                <tr>
+                  <td class="td-c td-b">2025. 3. 1.</td>
+                  <td class="td-c hl-amber">초 3, 4학년</td>
+                  <td>3~4학년군 학교자율시간 적용<br/><span style="font-size:11.5px; color:#64748b;">(중1·고1 동시 시행)</span></td>
+                </tr>
+                <tr>
+                  <td class="td-c td-b">2026. 3. 1.</td>
+                  <td class="td-c hl-amber">초 5, 6학년</td>
+                  <td>5~6학년군 학교자율시간, 실과·정보교육 34h+</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="card-blue" style="margin-top:12px;">
+              <div class="card-title">2022 개정 교육과정 비전</div>
+              <p style="font-size:16px; font-weight:800; color:#1e3a8a; margin-bottom:4px;">“포용성과 창의성을 갖춘 주도적인 사람”</p>
+              <p style="font-size:12.8px; color:var(--text-sub);">
+                ① 미래 역량 함양 ② 삶과 성장 지원 ③ 자율성 확대·책임교육 ④ 디지털·AI 교수·학습 및 평가체제
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 8px 0; font-size:15.5px; color:var(--navy);">교육과정 변화를 요청한 4대 배경</h3>
+            <div style="display:flex; flex-direction:column; gap:9px;">
+              <div class="card">
+                <div class="card-title" style="font-size:14px;">1) 디지털 전환과 불확실성 증가</div>
+                <p>AI 기술 발전에 따른 디지털 전환, 감염병 대유행, 기후·생태환경 및 인구 구조 변화에 능동적으로 대응할 역량 필요</p>
+              </div>
+              <div class="card">
+                <div class="card-title" style="font-size:14px;">2) 상호 존중과 공동체 의식 강화</div>
+                <p>사회의 복잡성·다양성 확대 및 사회적 문제 해결을 위한 협력의 중요성 증대</p>
+              </div>
+              <div class="card">
+                <div class="card-title" style="font-size:14px;">3) 학습자 맞춤형 교육 요구</div>
+                <p>학생 개개인의 특성과 진로에 맞는 학습을 지원해 주는 맞춤형 교육체제 요구 증가</p>
+              </div>
+              <div class="card">
+                <div class="card-title" style="font-size:14px;">4) 교육과정 자율화·분권화</div>
+                <p>학교·교사·학부모 등 교육 주체의 참여 확대 및 단위학교 교육과정 자율성 활성화 요구</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>초등학교 선생님을 위한 2022 개정 교육과정 총론</span>
+        <span>3 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: 문서 체제 변화 & 구성의 중점 -->
+    <section class="slide" data-title="총론 체제 개편 및 7대 구성 중점">
+      <div class="slide-top-bar"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">03 · 구성 방향</div>
+          <h2 class="slide-title">총론 체제 변화와 교육과정 구성의 7대 중점</h2>
+        </div>
+        <span class="slide-tag">총론 Ⅰ장 1절</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="grid-template-columns: 0.92fr 1.28fr; align-items: stretch;">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="card-amber">
+              <div class="card-title">왜 Ⅱ장과 Ⅲ장의 순서가 바뀌었을까?</div>
+              <p style="font-size:13px; margin-bottom:8px;">
+                2015 개정 Ⅲ장(학교 교육과정 편성·운영)이 2022 개정에서 <strong>Ⅱ장(학교 교육과정 설계와 운영)</strong>으로 전진 배치되었습니다.
+              </p>
+              <ul class="clean-list" style="font-size:12.8px;">
+                <li><strong>‘편성’ → ‘설계’:</strong> 시수 배정을 넘어 학습 경험을 종합 설계하는 학교·교사의 주체성 강조</li>
+                <li><strong>자율 우선 원칙:</strong> 교육적 가이드라인(Ⅱ장)을 바탕으로 자율 설계하되, 공통의 법적 기준(Ⅲ장)을 준수</li>
+              </ul>
+            </div>
+
+            <div class="card-green" style="flex:1;">
+              <div class="card-title">신설 강조: 언어·수리·디지털 기초소양</div>
+              <p style="font-size:13px; line-height:1.58;">
+                모든 교과 학습과 평생 학습, 자기주도 학습의 토대이자 <strong>학습 격차를 예방하는 책임교육의 첫 출발점</strong>입니다.<br/>
+                → 초등학교 <strong>모든 교과</strong>에서 언어·수리·디지털 기초소양을 함께 기르도록 수업을 설계해야 합니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="font-size:15.5px; margin-bottom:8px;">2022 개정 교육과정 구성의 중점 (가~사)</div>
+            <ul class="clean-list" style="font-size:13.3px;">
+              <li><strong>가. 미래 대응·주도성:</strong> 디지털 전환, 기후·생태환경 변화 등 불확실성에 대응하고 삶과 학습을 스스로 이끌어가는 주도성 함양</li>
+              <li><strong>나. 인격 성장·공동체:</strong> 개개인의 인격적 성장 지원 및 존중·배려·협력의 공동체 의식 함양</li>
+              <li><strong>다. 기초소양 함양:</strong> 모든 학생이 <strong>언어·수리·디지털 기초소양</strong>을 갖추도록 지원 <span class="badge badge-new">신설</span></li>
+              <li><strong>라. 맞춤형 체제:</strong> 진로와 학습을 주도적으로 설계하고 적절한 시기에 학습하는 맞춤형 체제 구축</li>
+              <li><strong>마. 깊이 있는 학습:</strong> 교과 간 연계·통합, 삶과 연계된 학습, 학습 성찰 강화</li>
+              <li><strong>바. 참여 수업·과정 평가:</strong> 학생 참여형 수업 활성화 및 문제 해결·사고 과정 중시 평가</li>
+              <li><strong>사. 자율화·분권화 협력:</strong> 학교·교사·학부모·교육청·교육부 간 협조 체제 구축</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>초등학교 선생님을 위한 2022 개정 교육과정 총론</span>
+        <span>4 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: 인간상, 핵심역량, 초등학교 교육 목표 -->
+    <section class="slide" data-title="추구하는 인간상 · 핵심역량 · 초등 교육 목표">
+      <div class="slide-top-bar"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">04 · 인간상·역량·목표</div>
+          <h2 class="slide-title">추구하는 인간상, 핵심역량 및 초등학교 교육 목표</h2>
+        </div>
+        <span class="slide-tag">총론 Ⅰ장 2~3절</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="align-items: stretch;">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="card">
+              <div class="card-title">추구하는 인간상 (4대 인간상)</div>
+              <ul class="clean-list" style="font-size:12.8px;">
+                <li><strong>가. 자기주도적인 사람</strong> <span class="badge badge-edit">자주적인 사람 → 변경</span><br/>자아정체성 확립 및 자신의 진로와 삶을 스스로 개척</li>
+                <li><strong>나. 창의적인 사람:</strong> 폭넓은 기초 능력 기반 새로운 가치 창출</li>
+                <li><strong>다. 교양 있는 사람:</strong> 문화적 소양·다원적 가치 이해</li>
+                <li><strong>라. 더불어 사는 사람</strong> <span class="badge badge-edit">다양성·존중·협력 보완</span><br/>공동체 의식 바탕으로 배려·나눔·협력을 실천</li>
+              </ul>
+            </div>
+
+            <div class="card" style="flex:1;">
+              <div class="card-title">6대 핵심역량 (교과 + 창체 전 과정)</div>
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; font-size:12.5px; margin-top:4px;">
+                <div style="background:#fff; border:1px solid var(--border); border-radius:6px; padding:6px 8px;"><strong>1. 자기관리 역량</strong><br/>삶과 진로 스스로 설계</div>
+                <div style="background:#fff; border:1px solid var(--border); border-radius:6px; padding:6px 8px;"><strong>2. 지식정보처리 역량</strong><br/>깊이 이해·비판적 탐구</div>
+                <div style="background:#fff; border:1px solid var(--border); border-radius:6px; padding:6px 8px;"><strong>3. 창의적 사고 역량</strong><br/>융합적 활용·새로움 창출</div>
+                <div style="background:#fff; border:1px solid var(--border); border-radius:6px; padding:6px 8px;"><strong>4. 심미적 감성 역량</strong><br/>공감·성찰·삶의 가치 향유</div>
+                <div style="background:#eff6ff; border:1px solid var(--blue-border); border-radius:6px; padding:6px 8px;"><strong>5. 협력적 소통 역량</strong> <span class="badge badge-edit">변경</span><br/>경청·존중·공동 목적 구현</div>
+                <div style="background:#fff; border:1px solid var(--border); border-radius:6px; padding:6px 8px;"><strong>6. 공동체 역량</strong><br/>개방·포용·지속가능 발전</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-blue" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="card-title" style="font-size:16.5px;">초등학교 교육 목표 (총론 Ⅰ장 3절 가항)</div>
+              <p style="font-size:14px; font-weight:700; color:#0f172a; margin-bottom:12px;">
+                초등학교 교육은 학생의 <u>일상생활과 학습에 필요한 기본 습관 및 기초 능력을 기르고 바른 인성을 함양</u>하는 데 중점을 둔다.
+              </p>
+              <ol style="padding-left:20px; margin:0; font-size:13.6px; line-height:1.65;">
+                <li style="margin-bottom:8px;">자신의 소중함을 알고 <strong>건강한 생활 습관</strong>을 기르며, 풍부한 학습 경험을 통해 자신의 꿈을 키운다.</li>
+                <li style="margin-bottom:8px;">학습과 생활에서 <strong>문제를 발견하고 해결하는 기초 능력</strong>을 기르고, 이를 새롭게 경험할 수 있는 상상력을 키운다.</li>
+                <li style="margin-bottom:8px;">다양한 문화 활동을 즐기며 자연과 생활 속에서 <strong>아름다움과 행복을 느낄 수 있는 심성</strong>을 기른다.</li>
+                <li>일상생활과 학습에 필요한 <strong>규칙과 질서를 지키고 서로 돕고 배려하는 태도</strong>를 기른다. <span style="font-size:11.8px; color:var(--text-sub);">(※ 2015 ‘협동정신을 바탕으로’ 문구 조정)</span></li>
+              </ol>
+            </div>
+            <div style="background:#ffffff; border:1px solid var(--blue-border); border-radius:8px; padding:10px 12px; font-size:12.4px; color:var(--text-sub);">
+              <strong>포인트:</strong> 10대 범교과 학습 주제(안전·건강, 인성, 진로, 민주시민, 인권, 다문화, 통일, 독도, 경제·금융, 환경·지속가능발전)는 교과·창체 전반에 통합 지도합니다.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>초등학교 선생님을 위한 2022 개정 교육과정 총론</span>
+        <span>5 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: 편제 및 시간 배당 기준 -->
+    <section class="slide" data-title="초등학교 편제 및 시간 배당 기준">
+      <div class="slide-top-bar"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">05 · 편제와 시수</div>
+          <h2 class="slide-title">초등학교 편제 개편 및 시간 배당 기준 (&lt;표 1&gt;)</h2>
+        </div>
+        <span class="slide-tag">총론 Ⅲ장 2절 가항</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="grid-template-columns: 1.38fr 0.82fr; align-items: stretch;">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th rowspan="2" style="width:11%;">구분</th>
+                  <th rowspan="2" style="width:24%;">교과(군) / 영역</th>
+                  <th colspan="2" style="width:33%;">1~2학년</th>
+                  <th style="width:16%;">3~4학년</th>
+                  <th style="width:16%;">5~6학년</th>
+                </tr>
+                <tr>
+                  <th>2015 개정</th>
+                  <th>2022 개정</th>
+                  <th>2022(동일)</th>
+                  <th>2022(동일)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="td-c td-b" rowspan="8">교<br/>과<br/>(군)</td>
+                  <td class="td-c">국어</td>
+                  <td class="stack-cell" rowspan="7">
+                    <div class="stack-row">국어 448</div>
+                    <div class="stack-row">수학 256</div>
+                    <div class="stack-row">바른 생활 128</div>
+                    <div class="stack-row">슬기로운 생활 192</div>
+                    <div class="stack-row">즐거운 생활 384</div>
+                  </td>
+                  <td class="stack-cell hl-amber" rowspan="7">
+                    <div class="stack-row">국어 482 (+34)</div>
+                    <div class="stack-row" style="background:#fff; color:#1e293b; font-weight:400;">수학 256</div>
+                    <div class="stack-row">바른 생활 144 (+16)</div>
+                    <div class="stack-row">슬기로운 생활 224 (+32)</div>
+                    <div class="stack-row">즐거운 생활 400 (+16)</div>
+                  </td>
+                  <td class="td-c">408</td>
+                  <td class="td-c">408</td>
+                </tr>
+                <tr><td class="td-c">사회/도덕</td><td class="td-c">272</td><td class="td-c">272</td></tr>
+                <tr><td class="td-c">수학</td><td class="td-c">272</td><td class="td-c">272</td></tr>
+                <tr><td class="td-c">과학/실과</td><td class="td-c">204</td><td class="td-c">340(실과포함)</td></tr>
+                <tr><td class="td-c">체육</td><td class="td-c">204</td><td class="td-c">204</td></tr>
+                <tr><td class="td-c">예술(음/미)</td><td class="td-c">272</td><td class="td-c">272</td></tr>
+                <tr><td class="td-c">영어</td><td class="td-c">136</td><td class="td-c">204</td></tr>
+                <tr>
+                  <td class="td-c td-b">소 계</td>
+                  <td class="td-c td-b">1,408</td>
+                  <td class="td-c hl-amber">1,506 (+98)</td>
+                  <td class="td-c td-b">1,768</td>
+                  <td class="td-c td-b">1,972</td>
+                </tr>
+                <tr>
+                  <td class="td-c td-b" colspan="2">창의적 체험활동</td>
+                  <td class="td-c" style="font-size:11.8px;">336 (안전64 포함)</td>
+                  <td class="td-c hl-amber" style="font-size:11.8px;">238 (-98)</td>
+                  <td class="td-c">204</td>
+                  <td class="td-c">204</td>
+                </tr>
+                <tr style="background:#e2e8f0;">
+                  <td class="td-c td-b" colspan="2">학년군별 총 수업 시간 수</td>
+                  <td class="td-c td-b">1,744</td>
+                  <td class="td-c td-b">1,744</td>
+                  <td class="td-c td-b">1,972</td>
+                  <td class="td-c td-b">2,176</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="card">
+              <div class="card-title">창의적 체험활동 영역 개편</div>
+              <p style="font-size:12.8px; margin-bottom:6px;">기존 4개 영역(자율·동아리·봉사·진로) 및 1~2학년 ‘안전한 생활’을 <strong>3개 영역</strong>으로 재구조화:</p>
+              <div class="pill-row">
+                <span class="pill">자율·자치 활동</span>
+                <span class="pill">동아리 활동</span>
+                <span class="pill">진로 활동</span>
+              </div>
+            </div>
+
+            <div class="card-amber" style="flex:1;">
+              <div class="card-title">&lt;표 1&gt; 주석 핵심 포인트</div>
+              <ul class="clean-list" style="font-size:12.5px;">
+                <li>1시간 수업은 <strong>40분 원칙</strong> (기후·계절·발달 정도 등 고려 탄력 운영)</li>
+                <li>교과·창체 시간 배당은 연 34주 기준 2년간 <strong>기준 수업 시수</strong></li>
+                <li>학년군별 총 수업 시간 수는 <strong>최소 수업 시수</strong></li>
+                <li>실과 수업 시간은 5~6학년 과학/실과 시수에 포함</li>
+                <li><strong>정보교육:</strong> 실과 정보영역 + 학교자율시간 등 활용 <strong>34시간 이상</strong> 편성·운영 <span class="badge badge-new">신설</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>초등학교 선생님을 위한 2022 개정 교육과정 총론</span>
+        <span>6 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: 학교자율시간 도입 -->
+    <section class="slide" data-title="주요 개정 ①: 학교자율시간 도입 (3~6학년)">
+      <div class="slide-top-bar"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">06 · 초등 주요 개정 ①</div>
+          <h2 class="slide-title">학교자율시간 도입 (초등학교 3~6학년)</h2>
+        </div>
+        <span class="slide-tag">총론 Ⅲ장 2절 나항 3)</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="card-blue">
+            <div class="card-title">도입 취지</div>
+            <p style="font-size:13.2px;">지역과 연계하거나 다양하고 특색 있는 교육과정 운영을 위해 학교 수준에서 자율 편성·운영할 수 있는 여백 확대</p>
+          </div>
+          <div class="card-blue">
+            <div class="card-title">3~4학년군 확보 가능</div>
+            <div class="big-stat">최대 연 58시간</div>
+            <p style="font-size:12.5px; color:var(--text-sub); margin-top:4px;">연간 34주 기준 교과·창체 수업 시간의 <strong>학기별 1주</strong> 시수 확보 시</p>
+          </div>
+          <div class="card-blue">
+            <div class="card-title">5~6학년군 확보 가능</div>
+            <div class="big-stat">최대 연 64시간</div>
+            <p style="font-size:12.5px; color:var(--text-sub); margin-top:4px;">연간 34주 기준 교과·창체 수업 시간의 <strong>학기별 1주</strong> 시수 확보 시</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">초등학교만의 운영 특징: ‘과목’ + ‘활동’ 모두 가능</div>
+            <ul class="clean-list">
+              <li>중학교는 질 관리를 위해 ‘과목’으로 한정한 반면, 초등학교는 <strong>‘과목’과 ‘활동’의 구분이 유연하고 담임교사 중심으로 운영되는 특성</strong>을 반영했습니다.</li>
+              <li>따라서 국가 교육과정에 제시되지 않은 새로운 <strong>‘과목’뿐만 아니라 ‘활동’도 개설·운영</strong>할 수 있습니다.</li>
+              <li>내용은 지역과 학교의 여건, 학생의 필요에 따라 학교가 결정합니다.</li>
+            </ul>
+          </div>
+
+          <div class="card-amber">
+            <div class="card-title">현장 운영 시 유의사항</div>
+            <ul class="clean-list">
+              <li><strong>사전 절차 준수:</strong> 학교자율시간으로 새로운 과목이나 활동을 개설할 경우, <strong>시·도 교육감이 정하는 지침에 따라 사전에 필요한 절차</strong>를 거쳐야 합니다.</li>
+              <li><strong>내실 있는 운영:</strong> 창의적 체험활동뿐 아니라 <strong>교과의 시수를 할애하여 확보</strong>하는 시간이므로 내실 있는 계획과 운영이 요구됩니다.</li>
+              <li><strong>교원 부담 경감 지원:</strong> 시·도 수준 구체 지침 및 우수 예시 안내가 병행될 예정입니다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>초등학교 선생님을 위한 2022 개정 교육과정 총론</span>
+        <span>7 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: 20% 시수 증감 & 정보교육 강화 -->
+    <section class="slide" data-title="주요 개정 ②: 교과↔창체 20% 증감 & 정보교육">
+      <div class="slide-top-bar"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">07 · 초등 주요 개정 ②</div>
+          <h2 class="slide-title">교과↔창체 20% 시수 증감 및 정보교육 강화</h2>
+        </div>
+        <span class="slide-tag">총론 Ⅲ장 2절</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="align-items: stretch;">
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="card-title" style="font-size:16px;">1. 교과 및 창의적 체험활동 영역 간 20% 증감</div>
+              <p style="font-size:13.2px; margin-bottom:10px;">
+                기존에는 교과 영역 내에서만 20% 증감이 가능했으나, 2022 개정에서는 <strong>창의적 체험활동 수업 시수의 20% 범위 내에서 교과↔창체 간 이동 편성</strong>이 허용됩니다.
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>학년군</th>
+                    <th>창체 기준 시수</th>
+                    <th>이동 가능 시수 (20%)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="td-c td-b">1~2학년</td>
+                    <td class="td-c">238시간</td>
+                    <td class="td-c hl-amber">약 47시간 이동 가능</td>
+                  </tr>
+                  <tr>
+                    <td class="td-c td-b">3~6학년</td>
+                    <td class="td-c">204시간</td>
+                    <td class="td-c hl-amber">약 40시간 이동 가능</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-amber" style="margin-top:10px; padding:10px 12px;">
+              <p style="font-size:12.6px;"><strong>주의:</strong> <strong>체육, 예술(음악/미술) 교과</strong>는 기준 수업 시수를 감축해 편성·운영할 수 없습니다. 총 시수는 최소 시수이며, 교과·창체 시수는 기준 시수입니다.</p>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="card-title" style="font-size:16px;">2. 디지털 소양·정보교육 강화 (34시간 이상)</div>
+              <p style="font-size:13.2px; margin-bottom:10px;">
+                단순 ICT 활용을 넘어 삶과 연계한 <strong>컴퓨팅 사고력(CT)</strong>과 문제 해결력을 기르기 위해 정보교육 시수를 2배 이상 확대했습니다.
+              </p>
+
+              <div class="card-blue" style="margin-bottom:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <div style="font-size:12px; color:var(--text-sub); font-weight:700;">2015 개정 (5~6학년 실과)</div>
+                    <div style="font-size:20px; font-weight:800; color:#475569;">17시간 내외</div>
+                  </div>
+                  <div style="font-size:22px; font-weight:800; color:var(--blue);">→</div>
+                  <div>
+                    <div style="font-size:12px; color:var(--blue); font-weight:700;">2022 개정 (총 시수 증배 없이)</div>
+                    <div style="font-size:22px; font-weight:800; color:#1e3a8a;">34시간 이상</div>
+                  </div>
+                </div>
+              </div>
+
+              <ul class="clean-list" style="font-size:13px;">
+                <li><strong>확보 방식:</strong> 기존 총 수업 시수 증가나 타 교과 시수 감축 없이 <strong>실과의 정보영역 시수(17시간) + 학교자율시간 등</strong>을 활용하여 편성·운영</li>
+                <li><strong>교육 내용:</strong> 프로그래밍을 넘어 데이터 리터러시, AI·디지털 기초소양을 전 교과와 연계해 함양</li>
+              </ul>
+            </div>
+
+            <div class="card-green" style="padding:10px 12px;">
+              <p style="font-size:12.6px;"><strong>기타 편성 조항:</strong> 기초 학습(국어·수리) 부족 학생 별도 프로그램, 전입생 보충 학습, 복식 학급 학년별 순서 조정 및 공통 주제 교재 재구성 가능</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>초등학교 선생님을 위한 2022 개정 교육과정 총론</span>
+        <span>8 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: 저학년 변화 & 진로연계교육 -->
+    <section class="slide" data-title="주요 개정 ③: 안전·한글·신체활동·진로연계">
+      <div class="slide-top-bar"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">08 · 초등 주요 개정 ③</div>
+          <h2 class="slide-title">저학년 안전·한글·신체활동 강화 및 진로연계교육</h2>
+        </div>
+        <span class="slide-tag">총론 Ⅲ장 2절 나항 4)~5)</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="gap:14px;">
+          <div class="card-amber">
+            <div class="card-title">1. 저학년 안전교육 개선 (‘안전한 생활’ → 통합교과)</div>
+            <p style="font-size:13px; margin-bottom:6px;">통합교과와 내용 중첩 문제를 해소하고자 창체 ‘안전한 생활’(64h)을 삭제하고, 해당 64시간을 통합교과로 분산 배분했습니다.</p>
+            <div class="pill-row">
+              <span class="pill" style="background:#fff; color:#92400e; border-color:#fcd34d;">바른 생활 +16h (144h)</span>
+              <span class="pill" style="background:#fff; color:#92400e; border-color:#fcd34d;">슬기로운 생활 +32h (224h)</span>
+              <span class="pill" style="background:#fff; color:#92400e; border-color:#fcd34d;">즐거운 생활 +16h (400h)</span>
+            </div>
+            <p style="font-size:12.2px; color:#78350f; margin-top:7px;">※ 안전교육 축소가 아니며, 통합교과 64시간 포함 교과 및 창체를 활용해 체험 중심으로 편성·운영합니다.</p>
+          </div>
+
+          <div class="card-blue">
+            <div class="card-title">2. 입학 초기 적응 개선 &amp; 한글 해득 교육 강화</div>
+            <ul class="clean-list" style="font-size:13px;">
+              <li>기존 1학년 입학 초기 적응 교육(68h) 중 통합교과와 겹치는 부분을 줄여 <strong>34시간으로 축소</strong></li>
+              <li>나머지 <strong>34시간을 1~2학년 국어 시수로 이동</strong>(448→<strong>482시간</strong>)하여 공교육 초기 한글 해득 교육 강화</li>
+              <li>1학년 입학 초기 적응 및 한글 해득 프로그램을 교과·창체를 활용해 <strong>진로연계교육으로 운영</strong></li>
+            </ul>
+          </div>
+
+          <div class="card-green">
+            <div class="card-title">3. 저학년(1~2학년) 실내·외 놀이 및 신체 활동 강화</div>
+            <ul class="clean-list" style="font-size:13px;">
+              <li>누리과정과 3~4학년 체육 사이 1~2학년 ‘즐거운 생활’의 신체 활동 부족 문제를 보완</li>
+              <li>‘즐거운 생활’ 신체 활동 성취기준을 강화하고, 총론에 <strong>“학교는 1~2학년 학생에게 실내·외 놀이 및 신체 활동의 기회를 충분히 제공한다”</strong>는 지침 신설</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">4. 초등학교 진로연계교육 도입</div>
+            <ul class="clean-list" style="font-size:13px;">
+              <li><strong>대상:</strong> 입학 초기(1학년) 및 상급 학교(중학교) · 상급 학년 진급 전 학기의 일부 시간 활용</li>
+              <li><strong>고학년 운영:</strong> 중학교 생활 및 학습 준비, 진로 탐색 등을 교과·창체 시간을 활용해 자율 운영</li>
+              <li><strong>중점:</strong> 역량 함양 및 자기주도적 학습 능력 향상, 학교급 간 학습 내용·방법 연계 지원</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>초등학교 선생님을 위한 2022 개정 교육과정 총론</span>
+        <span>9 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: 설계 원칙 & 교수·학습 -->
+    <section class="slide" data-title="학교 교육과정 설계 원칙 및 교수·학습 4대 영역">
+      <div class="slide-top-bar"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">09 · 수업 설계</div>
+          <h2 class="slide-title">학교 교육과정 설계 원칙과 교수·학습 4대 영역</h2>
+        </div>
+        <span class="slide-tag">총론 Ⅱ장 1~2절</span>
+      </div>
+      <div class="slide-body">
+        <div class="card" style="margin-bottom:12px; padding:11px 16px;">
+          <div class="card-title" style="margin-bottom:4px;">학교 교육과정 설계의 원칙 (총론 Ⅱ장 1절)</div>
+          <div class="grid-2" style="font-size:12.8px; gap:14px;">
+            <div>
+              <strong>[자율 설계·맞춤 경험]</strong> 발달 수준 적합·폭넓은 균형, 학교·학생·지역 여건 고려, 기초소양·자기주도 학습 지원 및 학습 격차 완화, 방과후·방학 활동(자발 참여), 지역·가정 연계
+            </div>
+            <div>
+              <strong>[민주적 절차·지속 개선]</strong> 학교 교육과정 위원회(통합교육 시 특수교사 참여 권장), <strong>학습공동체·동학년 모임·교과별 모임·현장 연구·자체 연수</strong>, 자체 평가 결과 차년도 반영
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size:13px; font-weight:700; color:var(--navy); margin:0 0 7px 0;">
+          교수·학습의 핵심 지향: 암기 위주·문제풀이 중심 수업 탈피 → <u>‘삶에 의미 있는 학습’</u>과 <u>‘학습의 즐거움 회복’</u>
+        </p>
+
+        <div class="grid-2" style="gap:11px;">
+          <div class="card-blue" style="padding:11px 14px;">
+            <div class="card-title" style="font-size:14px;">가. 깊이 있는 학습과 핵심역량</div>
+            <ul class="clean-list" style="font-size:12.4px;">
+              <li>단편 암기 지양, <strong>핵심 아이디어</strong> 중심 내용 요소 유기적 연계</li>
+              <li>교과 내·교과 간 연계성 고려한 융합·창의적 문제 해결</li>
+              <li><strong>삶과 연계한 수업(authentic learning):</strong> 지식·원리가 일상 세계와 연결됨을 이해</li>
+              <li>모든 교과에서 <strong>언어·수리·디지털 기초소양</strong> 함양 설계</li>
+            </ul>
+          </div>
+          <div class="card-blue" style="padding:11px 14px;">
+            <div class="card-title" style="font-size:14px;">나. 능동적 참여와 학습의 즐거움</div>
+            <ul class="clean-list" style="font-size:12.4px;">
+              <li>단순 출석·활발한 활동을 넘어 호기심과 <strong>탐구 질문으로 ‘생각이 참여’하는 수업</strong></li>
+              <li>토의·토론 학습을 통한 자기 생각 표현 기회 확대</li>
+              <li>실험·실습·관찰·조사·견학 등 체험·탐구 활동 충분 제공</li>
+              <li>개별 학습 + 소집단 협동 학습 병행</li>
+            </ul>
+          </div>
+          <div class="card-green" style="padding:11px 14px;">
+            <div class="card-title" style="font-size:14px;">다. 학습자 특성 고려 맞춤형 수업</div>
+            <ul class="clean-list" style="font-size:12.4px;">
+              <li>선행 경험·오개념 등 학습 출발점 파악 및 자료·활동 다양화</li>
+              <li>ICT 매체·지능정보기술 활용 맞춤형 학습</li>
+              <li><strong>다문화·가족 구성·장애 유무 등 다양성 존중 및 편견·차별 방지</strong> <span class="badge badge-new">신설</span></li>
+              <li>학습 상황 확인을 통한 <strong>학습 결손 예방 및 보충 학습 기회 제공</strong></li>
+            </ul>
+          </div>
+          <div class="card-amber" style="padding:11px 14px;">
+            <div class="card-title" style="font-size:14px;">라. 유연하고 안전한 디지털 기반 환경</div>
+            <ul class="clean-list" style="font-size:12.4px;">
+              <li>교과 교실 운영 활성화 및 시·도/학교 개발 자료 활용</li>
+              <li>다양한 지능정보기술·도구 활용을 위한 디지털 학습 환경 구축</li>
+              <li>실험·실습·실기 지도 시 시설·기구·약품·용구 안전 유의</li>
+              <li><strong>특수교육 대상 학생 등에게 의사소통·행동·보조공학 지원</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>초등학교 선생님을 위한 2022 개정 교육과정 총론</span>
+        <span>10 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: 평가 및 모든 학생을 위한 교육기회 -->
+    <section class="slide" data-title="평가 원칙 및 모든 학생을 위한 교육기회">
+      <div class="slide-top-bar"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">10 · 평가 &amp; 포용교육</div>
+          <h2 class="slide-title">학습자 성장 지원 평가와 모든 학생을 위한 교육기회</h2>
+        </div>
+        <span class="slide-tag">총론 Ⅱ장 3~4절</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="align-items: stretch;">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="card-blue">
+              <div class="card-title">평가의 목적과 기본 원칙 (Ⅱ장 3절)</div>
+              <ul class="clean-list" style="font-size:13px;">
+                <li><strong>목적:</strong> 등수 매기기가 아니라 <strong>개개인 도달 정도 확인, 부족한 부분 보충(추수 지도), 수업 질 개선</strong></li>
+                <li><strong>일관성:</strong> 성취기준·평가기준에 따른 성취수준 설정 및 <strong>배울 기회를 주지 않은 내용·기능은 평가 금지</strong></li>
+                <li><strong>균형·자기평가:</strong> 인지적·정의적 평가 균형 + 학생 스스로 학습 과정·결과를 평가할 기회 제공</li>
+                <li><strong>다양한 방법:</strong> 수행평가 내실화, 서·논술형 확대, 지능정보기술 활용 맞춤형 평가, 창체 평가 주안점 학교 결정</li>
+              </ul>
+            </div>
+
+            <div class="card-amber" style="flex:1;">
+              <div class="card-title">‘과정 중심 평가’의 올바른 의미 (연구진 강조)</div>
+              <p style="font-size:13.2px; line-height:1.58;">
+                “과정 중심 평가란 매 시간·매 과정마다 수시로 시험을 보라는 뜻이 아닙니다.<br/>
+                결과에 이르기까지의 <strong>문제풀이 과정·사고의 과정·학습의 과정을 점검</strong>하여 무엇이 부족한지 확인하고 <strong>피드백(환류)해 주는 것</strong>을 의미합니다.”
+              </p>
+            </div>
+          </div>
+
+          <div class="card-green" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="card-title" style="font-size:16px;">모든 학생을 위한 교육기회의 제공 (Ⅱ장 4절)</div>
+              <ul class="clean-list" style="font-size:13.2px;">
+                <li><strong>고정관념·편견 금지:</strong> 남녀 역할, 학력·직업, 장애, 종교, 이전 거주지, 인종, 민족, 언어 등에 관한 편견 지도 금지</li>
+                <li><strong>차별·소외 방지:</strong> 개인적 특성이나 사회·문화적 배경에 의한 부당한 차별·소외 금지 <span class="badge badge-new">신설</span></li>
+                <li><strong>맞춤형 지원 대상:</strong> 학습 부진 학생, 탁월한 재능 학생, 특수교육 대상 학생, 귀국 학생, 다문화 가정 학생</li>
+                <li><strong>특수교육 대상 학생:</strong> 특수학급·일반학급 학생을 위해 필요한 경우 <strong>평가 계획·방법 조정 가능</strong>, 특수교육 교과용 도서·통합교육 교수·학습 자료 활용</li>
+                <li><strong>다문화 가정 특별 학급:</strong> 한국어 능력을 고려해 교육과정 조정 또는 한국어 교육과정(<strong>주당 10시간 내외</strong>) 운영 가능</li>
+              </ul>
+            </div>
+            <div style="background:#fff; border:1px solid #bbf7d0; border-radius:8px; padding:10px 12px; font-size:12.4px; color:#166534;">
+              <strong>핵심 메시지:</strong> 문화적 특성을 반영하는 수업(culturally responsive teaching)과 포용 교육의 실천을 총론에 명시적으로 강화했습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>초등학교 선생님을 위한 2022 개정 교육과정 총론</span>
+        <span>11 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: 학교 교육과정 지원 & 현장 안착 -->
+    <section class="slide" data-title="초등학교 교육과정 지원 및 현장 안착 방향">
+      <div class="slide-top-bar"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">11 · 지원 체제 &amp; 정책 제언</div>
+          <h2 class="slide-title">초등학교 현장 지원 사항 및 안착 방향</h2>
+        </div>
+        <span class="slide-tag">총론 Ⅳ장 &amp; 보고서 Ⅳ~Ⅴ장</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="card">
+            <div class="card-title">돌봄·방과후·맞춤 지원</div>
+            <ul class="clean-list" style="font-size:12.7px;">
+              <li><strong>초등 저학년 돌봄 기능 강화</strong> 및 행·재정 지원</li>
+              <li>방과 후·방학 중 활동 지원</li>
+              <li>기초학력·느린 학습자·다문화·귀국 학생 및 전입생 보충 지원</li>
+              <li>진로연계·독서 교육 자료 보급</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">소규모·통합교육·교원 지원</div>
+            <ul class="clean-list" style="font-size:12.7px;">
+              <li><strong>소규모·농산어촌·복식 학급</strong> 교원 배치 및 행·재정 지원</li>
+              <li><strong>일반-특수 교사 협력</strong> 및 연계 자료·연수·컨설팅 지원</li>
+              <li>새 학년도 자료 보급 및 <strong>교원 적기 전보</strong></li>
+              <li>연구학교·연구교사제·교과 연구회 지원</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">안전 및 디지털 인프라</div>
+            <ul class="clean-list" style="font-size:12.7px;">
+              <li>종합적 안전교육 계획 및 사고 예방 행·재정 지원</li>
+              <li>원격수업 기반 구축 및 교원 에듀테크 활용 역량 연수</li>
+              <li>디지털 플랫폼·도구 활용을 위한 시설·설비·기자재 확충</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-blue">
+          <div class="card-title" style="font-size:15.5px;">연구진이 제시한 현장 안착 핵심 방향 &amp; 정책 제언</div>
+          <div class="grid-2" style="font-size:13px; gap:14px; margin-top:4px;">
+            <ul class="clean-list" style="margin:0;">
+              <li><strong>교사 주도성(Agent of Change):</strong> 교사는 변화의 대상이 아닌 주체로서 동학년·교과별 학습공동체를 통해 자율성과 전문성을 발휘</li>
+              <li><strong>국가 교육과정 디지털 플랫폼 구축:</strong> 교과 간 융합 수업 설계 시 주제·성취기준·수업 및 평가 자료를 검색·다운로드할 수 있는 플랫폼 제안</li>
+            </ul>
+            <ul class="clean-list" style="margin:0;">
+              <li><strong>디지털 교과서 &amp; AI 맞춤형 진단평가:</strong> 1인 1디바이스 기반 오개념 진단·맞춤 피드백 기술 및 교사의 AI·디지털 수업을 도울 <strong>보조 교사 지원</strong> 제언</li>
+              <li><strong>신규 제도 안내 &amp; 논쟁적 주제 원칙:</strong> 학교자율시간·진로연계교육 상세 지침 및 논쟁적 주제 교수·학습 기본 원칙 개발 제언</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>초등학교 선생님을 위한 2022 개정 교육과정 총론</span>
+        <span>12 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: 실무 체크리스트 & 마무리 -->
+    <section class="slide" data-title="초등학교 교사 실무 체크리스트">
+      <div class="slide-top-bar"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">12 · 실행 체크리스트</div>
+          <h2 class="slide-title">새 교육과정 준비를 위한 초등학교 교사 체크리스트</h2>
+        </div>
+        <span class="slide-tag">현장 적용 점검</span>
+      </div>
+      <div class="slide-body">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="card-blue" style="display:flex; align-items:center; gap:14px; padding:11px 16px;">
+            <span class="num-circle" style="width:28px; height:28px; font-size:14px;">1</span>
+            <div style="font-size:13.8px;">
+              <strong>[1~2학년] 한글 해득 + 입학 초기 적응 재구조화:</strong> 국어 시수 증가(+34h, 총 482h)에 맞춘 초기 한글 해득 집중 지도 및 입학 초기 적응(34h)의 진로연계교육 운영 계획 점검
+            </div>
+          </div>
+
+          <div class="card-blue" style="display:flex; align-items:center; gap:14px; padding:11px 16px;">
+            <span class="num-circle" style="width:28px; height:28px; font-size:14px;">2</span>
+            <div style="font-size:13.8px;">
+              <strong>[1~2학년] 통합교과 연계 안전교육 + 신체활동 확보:</strong> ‘안전한 생활’ 폐지분을 바·슬·즐(16·32·16h, 총 64h) 및 창체와 연계해 체험 중심 안전교육 운영 + 실내·외 놀이·신체활동 기회 확보
+            </div>
+          </div>
+
+          <div class="card-green" style="display:flex; align-items:center; gap:14px; padding:11px 16px;">
+            <span class="num-circle" style="width:28px; height:28px; font-size:14px; background:#16a34a;">3</span>
+            <div style="font-size:13.8px;">
+              <strong>[3~6학년] 학교자율시간 설계 및 사전 절차 확인:</strong> 학기별 1주 분량(3~4학년 최대 58h / 5~6학년 최대 64h) 시수 확보 방안과 새로운 ‘과목·활동’ 개설에 따른 시·도 교육청 절차 확인
+            </div>
+          </div>
+
+          <div class="card-amber" style="display:flex; align-items:center; gap:14px; padding:11px 16px;">
+            <span class="num-circle" style="width:28px; height:28px; font-size:14px; background:#d97706;">4</span>
+            <div style="font-size:13.8px;">
+              <strong>[전 학년 · 5~6학년] 20% 시수 탄력 편성 + 정보 34h+ 확보:</strong> 필요시 교과↔창체 20% 증감 활용(체육·예술 감축 불가 확인), 5~6학년 실과(17h)+학교자율시간 등 활용 정보교육 34시간 이상 확보
+            </div>
+          </div>
+
+          <div class="card" style="display:flex; align-items:center; gap:14px; padding:11px 16px;">
+            <span class="num-circle" style="width:28px; height:28px; font-size:14px; background:#0f172a;">5</span>
+            <div style="font-size:13.8px;">
+              <strong>[교실 수업 · 평가] 깊이 있는 학습과 과정 중심 환류:</strong> 핵심 아이디어 기반 학습, 전 교과 언어·수리·디지털 기초소양, 탐구 질문으로 생각이 참여하는 수업, 학습 과정 점검·피드백 평가 설계
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>감사합니다 · Q&amp;A 및 동학년 교육과정 협의</span>
+        <span>13 / 13</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Overview Grid -->
+  <div class="overview-overlay" id="overview">
+    <div class="overview-header">
+      <h2 style="margin:0; font-size:18px;">전체 슬라이드 목차 (클릭하여 이동)</h2>
+      <button class="btn" id="closeOverview">닫기 (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <!-- Bottom Navigation Bar -->
+  <footer class="controls">
+    <div class="ctrl-group">
+      <button class="btn" id="prevBtn" title="이전 슬라이드 (←)">◀ 이전</button>
+      <button class="btn btn-primary" id="nextBtn" title="다음 슬라이드 (→ / Space)">다음 ▶</button>
+      <span id="counter" style="margin-left:8px; font-weight:700; color:#f8fafc;">1 / 13</span>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+    </div>
+
+    <div style="font-size:12px; color:#94a3b8;">
+      단축키: ← / → 이동 · G 목차 보기 · F 전체화면 · 인쇄(Ctrl+P) 시 가로 1슬라이드/1쪽 자동 인쇄
+    </div>
+
+    <div class="ctrl-group">
+      <button class="btn" id="overviewBtn">목차 (G)</button>
+      <button class="btn" id="printBtn">PDF/인쇄</button>
+      <button class="btn" id="fsBtn">전체화면 (F)</button>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const counter = document.getElementById('counter');
+      const progressBar = document.getElementById('progressBar');
+      const overview = document.getElementById('overview');
+      const overviewGrid = document.getElementById('overviewGrid');
+      const overviewBtn = document.getElementById('overviewBtn');
+      const closeOverview = document.getElementById('closeOverview');
+      const fsBtn = document.getElementById('fsBtn');
+      const printBtn = document.getElementById('printBtn');
+
+      let current = 0;
+
+      function renderOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const card = document.createElement('div');
+          card.className = 'ov-card' + (idx === current ? ' current' : '');
+          card.innerHTML = `
+            <div class="ov-num">SLIDE ${idx + 1}</div>
+            <div class="ov-title">${slide.dataset.title || '슬라이드 ' + (idx + 1)}</div>
+          `;
+          card.addEventListener('click', () => {
+            goTo(idx);
+            overview.classList.remove('open');
+          });
+          overviewGrid.appendChild(card);
+        });
+      }
+
+      function goTo(index) {
+        if (index < 0) index = 0;
+        if (index >= slides.length) index = slides.length - 1;
+        slides[current].classList.remove('active');
+        current = index;
+        slides[current].classList.add('active');
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+        counter.textContent = `${current + 1} / ${slides.length}`;
+        progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+        if (overview.classList.contains('open')) renderOverview();
+      }
+
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+      nextBtn.addEventListener('click', () => goTo(current + 1));
+
+      overviewBtn.addEventListener('click', () => {
+        overview.classList.toggle('open');
+        if (overview.classList.contains('open')) renderOverview();
+      });
+
+      closeOverview.addEventListener('click', () => overview.classList.remove('open'));
+
+      printBtn.addEventListener('click', () => window.print());
+
+      fsBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          overview.classList.remove('open');
+          return;
+        }
+        if (e.key === 'g' || e.key === 'G') {
+          overview.classList.toggle('open');
+          if (overview.classList.contains('open')) renderOverview();
+          return;
+        }
+        if (e.key === 'f' || e.key === 'F') {
+          fsBtn.click();
+          return;
+        }
+        if (overview.classList.contains('open')) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          goTo(0);
+        } else if (e.key === 'End') {
+          goTo(slides.length - 1);
+        }
+      });
+
+      goTo(0);
+    })();
+  </script>
+</body>
+</html>
